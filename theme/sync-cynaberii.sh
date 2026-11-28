@@ -30,6 +30,15 @@ for app in aerospace borders btop cava neru nvim rift sketchybar spotify-player 
   fi
 done
 
+# Keep the upstream Rift profile from restoring the Borders startup command.
+if [ -f "$DST/rift/config.toml" ]; then
+  sed -i '' \
+    -e '\|^[[:space:]]*"/bin/bash \$HOME/\.config/borders/bordersrc",[[:space:]]*$|d' \
+    -e '/^[[:space:]]*# (launch borders as a child of rift /d' \
+    -e "/^[[:space:]]*# ax_focus glow can't resolve rift's SkyLight focus otherwise.)/d" \
+    "$DST/rift/config.toml"
+fi
+
 # starship: their file lives at config/starship.toml; we expose it as
 # ~/.config/starship/starship.toml so $STARSHIP_CONFIG keeps working.
 if [ -f "$SRC/config/starship.toml" ]; then

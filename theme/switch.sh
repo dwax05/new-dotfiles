@@ -208,16 +208,6 @@ reload_bar() {
   fi
 }
 
-reload_borders() {
-  # brew services restart is slow (launchctl churn) and blocks the switch. Relaunch
-  # the process directly instead, detached so we don't wait on it. Borders re-reads
-  # ~/.config/borders/bordersrc (repointed by link_profile) on start.
-  command -v borders >/dev/null 2>&1 || { warn "borders not installed"; return; }
-  pkill -x borders 2>/dev/null || true
-  ( sleep 0.3; exec /bin/bash "$HOME/.config/borders/bordersrc" ) >/dev/null 2>&1 &
-  ok "borders relaunched (detached)"
-}
-
 switch() { # $1 profile
   local profile="$1"
   case "$profile" in mine|cynaberii) ;; *) err "unknown profile '$profile' (mine|cynaberii)"; exit 2;; esac
@@ -229,7 +219,6 @@ switch() { # $1 profile
   esac
   seed_bar_colors "$profile"
   reload_bar
-  reload_borders
   bash "$THEME/shared/ubersicht-link.sh" "$profile" 2>/dev/null || true
   printf '%s\n' "$profile" > "$STATE"
   say "${c_ok}done — active profile: $profile$c_off"

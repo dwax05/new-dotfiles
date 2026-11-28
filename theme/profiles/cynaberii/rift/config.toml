@@ -20,9 +20,6 @@ run_on_start = [
   "rift-cli subscribe cli --event workspace_changed --command /bin/bash --args -c --args 'RIFT_SKETCHYBAR_EVENT=rift_workspace_change $HOME/.dotfiles/theme/shared/rift-sketchybar-event.sh \"$@\"' --args rift-event",
   "rift-cli subscribe cli --event windows_changed --command /bin/bash --args -c --args 'RIFT_SKETCHYBAR_EVENT=rift_workspace_change $HOME/.dotfiles/theme/shared/rift-sketchybar-event.sh \"$@\"' --args rift-event",
   "rift-cli subscribe cli --event window_title_changed --command /bin/bash --args -c --args 'RIFT_SKETCHYBAR_EVENT=rift_focus_change $HOME/.dotfiles/theme/shared/rift-sketchybar-event.sh \"$@\"' --args rift-event",
-  # (launch borders as a child of rift so it inherits rift's accessibility trust.
-  # ax_focus glow can't resolve rift's SkyLight focus otherwise.)
-  "/bin/bash $HOME/.config/borders/bordersrc",
 ]
 
 hot_reload = true
