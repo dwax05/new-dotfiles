@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+sketchybar --add event rift_workspace_change \
+  --add event rift_topology_change
+
 # Visible Rift items are display-qualified and are created by rift_render.sh.
 sketchybar --add item rift_workspace_renderer left \
   --set rift_workspace_renderer drawing=off script="$PLUGIN_DIR/rift_render.sh" \

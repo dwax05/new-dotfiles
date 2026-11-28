@@ -31,4 +31,21 @@ assert_output disconnected \
   '{"displays":[{"uuid":"main","space":{"id":10},"display_index":0}]}' \
   $'main\t10\t1'
 
-printf 'rift-sketchybar parser fixtures: ok\n'
+commands=$(
+  sketchybar() { printf '%s\n' "$*"; }
+  PLUGIN_DIR=/plugins
+  source "$ROOT/../profiles/mine/sketchybar/items/spaces_rift.sh"
+)
+if ! printf '%s\n' "$commands" | awk '
+  /--add event rift_workspace_change( |$)/ { workspace = 1 }
+  /--add event rift_topology_change( |$)/ { topology = 1 }
+  /--subscribe rift_workspace_renderer rift_workspace_change rift_topology_change / {
+    ready = workspace && topology
+  }
+  END { exit !ready }
+'; then
+  printf 'Mine must register both Rift events before subscribing the workspace renderer\n' >&2
+  exit 1
+fi
+
+printf 'rift-sketchybar fixtures: ok\n'
