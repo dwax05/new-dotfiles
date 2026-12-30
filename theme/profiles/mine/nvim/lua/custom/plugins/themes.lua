@@ -31,7 +31,10 @@ return {
   {
     'ellisonleao/gruvbox.nvim',
     config = function()
-      vim.cmd.colorscheme 'gruvbox'
+      -- rex.nvim applies its palette through mini.base16 before this loads.
+      if not MiniBase16 then
+        vim.cmd.colorscheme 'gruvbox'
+      end
     end,
   },
 }

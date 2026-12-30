@@ -389,3 +389,5 @@ end
 rex.bind("resize/=", "pane.balance")
 rex.bind("resize/enter", "client.mode.exit")
 rex.bind("resize/esc", "client.mode.exit")
+
+pcall(dofile, os.getenv("HOME") .. "/.local/share/nvim/lazy/rex.nvim/rex/navigate.lua") -- rex.nvim: Cmd+Opt+arrows move between Rex panes and Neovim windows
